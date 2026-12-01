@@ -1,0 +1,73 @@
+{
+  "case": "C08 phase-field grain growth",
+  "units_note": "1 lattice cell = 1 \u00b5m (declared scale); time in lattice time units. K and R are scale-dependent; exponent n and mobility ratios are scale-free.",
+  "verification": {
+    "grid_cells": 96,
+    "n_grains_initial": 24,
+    "n_grains_final": 14,
+    "dx_um": 1.0,
+    "dt_time_units": 0.1,
+    "mobility_L": 2.0,
+    "kappa": 1.0,
+    "alpha": 1.0,
+    "beta": 1.0,
+    "gamma": 1.0,
+    "seed": 20240117,
+    "n_steps": 2000,
+    "fit_window_time_units": [
+      0.0,
+      200.0
+    ],
+    "R0_um": 11.789684757550821,
+    "growth_rate_K_um2_per_time_unit": 0.5177758628171615,
+    "growth_exponent_n": 1.9945966053454296,
+    "linear_fit_r_squared": 0.9803798159134058,
+    "equivalent_radius_initial_um": 11.055812783082736,
+    "equivalent_radius_final_um": 14.47545684221058,
+    "free_energy_initial": -1125.0,
+    "free_energy_final": -2061.263388006678,
+    "free_energy_monotone_decreasing": true
+  },
+  "sensitivity": {
+    "observable": "time for surviving grains to fall to 75% of initial count",
+    "grid_cells": 48,
+    "n_grains_initial": 12,
+    "dt_time_units": 0.025,
+    "seed": 42,
+    "t_25pct_grain_loss_time_units": {
+      "L=1": 56.0,
+      "L=2": 28.0,
+      "L=4": 14.0
+    },
+    "ratio_L1_over_L2": 2.0,
+    "ratio_L2_over_L4": 2.0,
+    "expected_ratio": 2.0
+  },
+  "resolution_check": {
+    "note": "Not a formal grid-convergence study (no GCI); same seed and mobility, exponent compared across two resolutions.",
+    "cases": {
+      "48x48": {
+        "n_grains_initial": 12,
+        "growth_exponent_n": 2.113614153394263,
+        "linear_fit_r_squared": 0.9683357864639772,
+        "growth_rate_K_um2_per_time_unit": 1.5125269067216314
+      },
+      "96x96": {
+        "n_grains_initial": 24,
+        "growth_exponent_n": 1.9185808358190621,
+        "linear_fit_r_squared": 0.9697000872659135,
+        "growth_rate_K_um2_per_time_unit": 0.792502660856966
+      }
+    }
+  },
+  "acceptance": {
+    "exponent_target": 2.0,
+    "exponent_tolerance": 0.4,
+    "exponent_pass": true,
+    "r_squared_min": 0.9,
+    "r_squared_pass": true,
+    "mobility_ratio_target": 2.0,
+    "mobility_ratio_tolerance": 0.15,
+    "mobility_pass": true
+  }
+}
