@@ -33,6 +33,14 @@ def test_initial_condition_is_partitioned_and_seeded() -> None:
     assert not np.array_equal(eta, initial_eta(SimulationConfig(grid_size=32, n_grains=9, seed=8)))
 
 
+def test_pair_energy_counts_each_grain_pair_once() -> None:
+    """The gamma term is sum_{i<j}, matching the functional derivative in step()."""
+    cfg = SimulationConfig(grid_size=8, n_grains=2, gamma=1.0)
+    eta = np.ones((2, 8, 8))
+    # per site: bulk = 2*(-1/2 + 1/4) = -0.5; pair = 0.5*((2)^2 - 2) = +1.0
+    assert total_energy(eta, cfg) == pytest.approx(0.5 * 8 * 8)
+
+
 def test_total_energy_decreases_under_allen_cahn() -> None:
     """Allen-Cahn is gradient descent: F must not increase during relaxation."""
     cfg = SimulationConfig(grid_size=32, n_grains=8, dt=0.1, seed=11)

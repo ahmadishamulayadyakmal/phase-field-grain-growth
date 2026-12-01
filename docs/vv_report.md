@@ -55,7 +55,10 @@ timescale scale inversely with mobility?
 - `K` depends on the chosen mobility, interface energy and declared µm mapping;
   it is not a measured alloy kinetic coefficient.
 - Interface-density radius is a stereological proxy; it matches the direct
-  radius at `t = 0` but is not an independent micrograph measurement.
+  radius at `t = 0` but is not an independent micrograph measurement. The sharp
+  Voronoi start relaxes to a diffuse interface during roughly the first
+  time unit (proxy R rises ~0.3 µm before coarsening dominates); this transient
+  is included in the reported fit window and contributes to the fit residual.
 - PRISMS-PF cross-code comparison (R22) is **external literature**, not run
   here; no claim of code-to-code agreement is made.
 - No plant microstructure images or data are used.

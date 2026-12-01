@@ -64,7 +64,7 @@ Recovered growth exponent matches the analytical law within tolerance (1.995 vs 
 
 - 2D, idealised single-phase, equal-mobility grains; no anisotropy, segregation or thermal gradient.
 - `K` and `R` depend on the declared µm mapping and on the arbitrary mobility; only `n` and the mobility ratios are scale-free.
-- Interface-density radius is a stereological proxy calibrated at `t = 0`, not an independent micrograph measurement.
+- Interface-density radius is a stereological proxy calibrated at `t = 0`, not an independent micrograph measurement; the sharp Voronoi start relaxes during roughly the first time unit (~0.3 µm proxy rise), which is included in the fit window.
 - Two-resolution check is not a grid-convergence study; no asymptotic range or GCI established.
 - PRISMS-PF cross-code comparison (R22) is external literature, not reproduced here; dendrite-arm-spacing cases are not implemented.
 

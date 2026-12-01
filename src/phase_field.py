@@ -4,7 +4,7 @@ The free-energy functional is
 
     F = integral [ (kappa/2) sum_i |grad eta_i|^2
                    + sum_i (-alpha/2 eta_i^2 + beta/4 eta_i^4)
-                   + gamma * sum_{i != j} eta_i^2 eta_j^2 ] dA
+                   + gamma * sum_{i < j} eta_i^2 eta_j^2 ] dA
 
 with one order parameter eta_i per grain orientation.  The double well makes
 eta_i ~ 1 inside grain i and ~ 0 elsewhere; the gamma term penalises overlap
